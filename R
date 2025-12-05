@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Share Your Location</title>
+</head>
+<body>
+  <h2>Share Your Location</h2>
+  <p>Click the button below to share your current location. You will be asked for permission.</p>
+
+  <button onclick="getLocation()">Share Location</button>
+
+  <p id="status"></p>
+  <p id="coords"></p>
+
+  <script>
+    function getLocation() {
+      const status = document.getElementById('status');
+      
+      if (!navigator.geolocation) {
+        status.textContent = "Geolocation is not supported by your browser.";
+        return;
+      }
+
+      status.textContent = "Requesting your location...";
+
+      navigator.geolocation.getCurrentPosition(success, error);
+    }
+
+    function success(position) {
+      const latitude = position.coords.latitude;
+      const longitude = position.coords.longitude;
+      document.getElementById('coords').textContent =
+        `Your location: ${latitude}, ${longitude}`;
+
+      // 👉 You can send the data to your server here if needed:
+      // fetch('/save-location', {
+      //   method: 'POST',
+      //   headers: { 'Content-Type': 'application/json' },
+      //   body: JSON.stringify({ latitude, longitude })
+      // });
+    }
+
+    function error() {
+      document.getElementById('status').textContent =
+        "You denied location access or an error occurred.";
+    }
+  </script>
+</body>
+</html>
